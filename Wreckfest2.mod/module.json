@@ -1,0 +1,80 @@
+{
+  "id": "wreckfest-2",
+  "name": "Wreckfest 2 Dedicated Server",
+  "version": "1.0.0",
+  "author": "Shenniko",
+  "description": "WindowsGSH module for Wreckfest 2 dedicated servers.",
+  "url": "https://github.com/WindowsGSH/WindowsGSH.Wreckfest2",
+  "homepage": "https://wreckfest2.thqnordic.com/",
+  "repository": "https://github.com/WindowsGSH/WindowsGSH.Wreckfest2",
+  "sourceUrl": "https://github.com/WindowsGSH/WindowsGSH.Wreckfest2",
+  "color": "#D9531E",
+  "moduleApiVersion": "1.0",
+  "minimumWindowsGshVersion": "0.1.0",
+  "type": "csharp",
+  "entry": "WindowsGSH.Modules.Wreckfest2.Wreckfest2Module",
+  "steam": {
+    "appId": "3519390",
+    "anonymous": true,
+    "validate": true
+  },
+  "entryPoints": {
+    "start": "Wreckfest2.exe",
+    "processName": "Wreckfest2"
+  },
+  "runtime": {
+    "allowsEmbeddedConsole": true,
+    "portIncrements": 10,
+    "queryProtocol": "process",
+    "defaultArguments": ""
+  },
+  "capabilities": {
+    "directConnection": true
+  },
+  "configFields": [
+    {
+      "key": "server.name",
+      "label": "Server Name",
+      "type": "Text",
+      "defaultValue": "WindowsGSH Wreckfest 2",
+      "required": true,
+      "group": "Server"
+    },
+    {
+      "key": "server.description",
+      "label": "Description",
+      "type": "Text",
+      "defaultValue": "A Wreckfest 2 server managed by WindowsGSH",
+      "group": "Server"
+    },
+    {
+      "key": "network.port",
+      "label": "Game Port",
+      "type": "Port",
+      "defaultValue": 40050,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network"
+    }
+  ],
+  "ports": [
+    {
+      "id": "game",
+      "name": "Game Port",
+      "protocol": "udp",
+      "configField": "network.port",
+      "required": true
+    }
+  ],
+  "backupTargets": [
+    {
+      "key": "server-data",
+      "label": "Server Configuration and Saves",
+      "path": "server-data",
+      "type": "directory",
+      "required": true
+    }
+  ],
+  "addons": []
+}
